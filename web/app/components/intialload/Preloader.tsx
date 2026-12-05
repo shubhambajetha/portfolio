@@ -39,17 +39,17 @@ export default function Preloader() {
                     opacity: 1,
                     y: 0,
                     filter: "blur(0px)",
-                    duration: 0.06,
+                    duration: 0.09,
                     ease: "power2.out",
                 });
-                timeline.to({}, { duration: isLast ? 0.08 : 0.025 });
+                timeline.to({}, { duration: isLast ? 0.16 : 0.05 });
 
                 if (!isLast) {
                     timeline.to(text, {
                         opacity: 0,
                         y: -8,
                         filter: "blur(4px)",
-                        duration: 0.045,
+                        duration: 0.065,
                         ease: "power2.in",
                     });
                 }
@@ -59,13 +59,13 @@ export default function Preloader() {
                 scale: 12,
                 filter: "blur(24px)",
                 opacity: 0,
-                duration: 0.4,
+                duration: 0.45,
                 ease: "power3.in",
             });
             timeline.to(
                 container,
-                { opacity: 0, duration: 0.18, ease: "power2.out" },
-                "<0.17",
+                { opacity: 0, duration: 0.22, ease: "power2.out" },
+                "<0.18",
             );
             timeline.set(container, { display: "none" });
         });

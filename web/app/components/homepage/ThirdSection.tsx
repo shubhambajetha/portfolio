@@ -29,7 +29,8 @@ export function ThirdSection({experincedata}:experinceprops) {
                 if (!point || !glowRef.current || !timeline) return 0;
                 const pointRect = point.getBoundingClientRect();
                 const timelineRect = timeline.getBoundingClientRect();
-                return pointRect.top - timelineRect.top + point.offsetHeight / 2 - glowRef.current.offsetHeight / 2;
+                const rowOffsetY = Number(gsap.getProperty(row, "y")) || 0;
+                return pointRect.top - rowOffsetY - timelineRect.top + point.offsetHeight / 2 - glowRef.current.offsetHeight / 2;
             };
             const lineProgress = (row: HTMLElement) => {
                 if (!lineRef.current || !glowRef.current || !timelineRef.current) return 0;
@@ -40,9 +41,12 @@ export function ThirdSection({experincedata}:experinceprops) {
                 return Math.min(1, Math.max(0, (centerY - lineTop) / lineRef.current.offsetHeight));
             };
 
-            if (rows.length > 1) {
+            if (rows.length >= 1) {
                 gsap.set(glowRef.current, { y: () => pointY(rows[0]) });
                 gsap.set(lineRef.current, { scaleY: () => lineProgress(rows[0]) });
+            }
+
+            if (rows.length > 1) {
                 const progress = gsap.timeline({
                     scrollTrigger: {
                         trigger: rows[0],
@@ -60,7 +64,7 @@ export function ThirdSection({experincedata}:experinceprops) {
                 });
             }
 
-            gsap.utils.toArray<HTMLElement>(".experience-row").forEach((row) => {
+            rows.forEach((row) => {
                 gsap.fromTo(
                     row,
                     { y: 28, opacity: 0.35 },
@@ -73,14 +77,16 @@ export function ThirdSection({experincedata}:experinceprops) {
                             trigger: row,
                             start: "top 82%",
                             toggleActions: "play none none reverse",
+                            invalidateOnRefresh: true,
                         },
                     },
                 );
             });
         }, sectionRef);
 
+        ScrollTrigger.refresh();
         return () => context.revert();
-    }, []);
+    }, [experincedata]);
 
     return (
         <section
