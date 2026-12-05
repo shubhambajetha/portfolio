@@ -88,7 +88,7 @@ export function FourthSection() {
                     opacity: 1,
                     duration: 0.7,
                     ease: "power3.out",
-                    scrollTrigger: { trigger: sectionRef.current, start: "top 82%", once: true },
+                    scrollTrigger: { trigger: sectionRef.current, start: "top 88%", once: true, invalidateOnRefresh: true },
                 },
             );
             gsap.fromTo(
@@ -101,11 +101,12 @@ export function FourthSection() {
                     duration: 0.65,
                     stagger: { each: 0.055, from: "start" },
                     ease: "power3.out",
-                    scrollTrigger: { trigger: sectionRef.current, start: "top 76%", once: true },
+                    scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true, invalidateOnRefresh: true },
                 },
             );
         }, sectionRef);
 
+        ScrollTrigger.refresh();
         return () => context.revert();
     }, []);
 
