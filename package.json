@@ -22,10 +22,6 @@
     "db:studio": "npm run db:studio --workspace=@portfolio/database"
   },
   "dependencies": {
-    "axios": "^1.21.0",
-    "multer": "^2.4.0"
-  },
-  "devDependencies": {
-    "@types/multer": "^2.3.0"
+    "axios": "^1.21.0"
   }
 }
